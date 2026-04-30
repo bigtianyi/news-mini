@@ -1,0 +1,258 @@
+/* app.ttss */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+.container {
+  padding: 16rpx;
+}
+
+.news-item {
+  background-color: #fff;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+}
+
+.news-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+  line-height: 1.3;
+}
+
+.news-info {
+  font-size: 12px;
+  color: #999;
+  display: flex;
+  align-items: center;
+  margin-top: 8rpx;
+}
+
+.news-source {
+  margin-right: 16rpx;
+}
+
+.news-time {
+  margin-right: 16rpx;
+}
+
+.news-views {
+  display: flex;
+  align-items: center;
+}
+
+.news-views::before {
+  content: '👁';
+  margin-right: 4rpx;
+}
+
+.news-image {
+  width: 100%;
+  height: 200rpx;
+  border-radius: 4rpx;
+  margin-top: 8rpx;
+  object-fit: cover;
+}
+
+.news-images {
+  display: flex;
+  margin-top: 8rpx;
+  gap: 8rpx;
+}
+
+.news-images image {
+  flex: 1;
+  height: 120rpx;
+  border-radius: 4rpx;
+  object-fit: cover;
+}
+
+.category-tabs {
+  display: flex;
+  overflow-x: auto;
+  background-color: #fff;
+  padding: 12rpx 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.05);
+}
+
+.category-tab {
+  padding: 0 24rpx;
+  height: 44rpx;
+  line-height: 44rpx;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.category-tab.active {
+  color: #ff6700;
+  font-weight: 600;
+  border-bottom: 2rpx solid #ff6700;
+}
+
+.loading {
+  text-align: center;
+  padding: 32rpx;
+  color: #999;
+}
+
+.empty {
+  text-align: center;
+  padding: 64rpx 0;
+  color: #999;
+}
+
+/* 详情页样式 */
+.detail-container {
+  background-color: #fff;
+  padding: 16rpx;
+}
+
+.detail-title {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 16rpx;
+}
+
+.detail-info {
+  font-size: 12px;
+  color: #999;
+  margin-bottom: 24rpx;
+  display: flex;
+  align-items: center;
+}
+
+.detail-content {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.detail-content image {
+  width: 100%;
+  margin: 16rpx 0;
+  border-radius: 4rpx;
+}
+
+/* 分类页样式 */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24rpx;
+  padding: 16rpx;
+}
+
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.category-icon {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 16rpx;
+  background-color: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8rpx;
+  font-size: 32rpx;
+}
+
+.category-name {
+  font-size: 12px;
+  text-align: center;
+}
+
+/* 个人中心样式 */
+.profile-header {
+  background: linear-gradient(135deg, #ff6700, #ff9e43);
+  color: #fff;
+  padding: 32rpx 16rpx;
+  text-align: center;
+}
+
+.profile-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  margin: 0 auto 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48rpx;
+}
+
+.profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8rpx;
+}
+
+.profile-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 24rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.3);
+}
+
+.profile-stat {
+  text-align: center;
+}
+
+.profile-stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4rpx;
+}
+
+.profile-stat-label {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.profile-menu {
+  background-color: #fff;
+  margin-top: 16rpx;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.profile-menu-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 16rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.profile-menu-item:last-child {
+  border-bottom: none;
+}
+
+.profile-menu-icon {
+  width: 32rpx;
+  height: 32rpx;
+  margin-right: 16rpx;
+  font-size: 24rpx;
+}
+
+.profile-menu-text {
+  flex: 1;
+  font-size: 14px;
+}
+
+.profile-menu-arrow {
+  font-size: 20rpx;
+  color: #999;
+}

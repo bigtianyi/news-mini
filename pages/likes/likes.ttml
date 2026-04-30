@@ -1,0 +1,38 @@
+<view class="likes-container">
+  <!-- 空状态 -->
+  <view wx:if="{{likesList.length === 0}}" class="empty-state">
+    <image class="empty-icon" src="/images/icon_like.png" mode="aspectFit"></image>
+    <text class="empty-text">{{language === 'zh' ? '暂无喜欢' : 'No likes yet'}}</text>
+    <text class="empty-desc">{{language === 'zh' ? '浏览新闻时点击爱心按钮即可添加' : 'Tap the heart button while reading news'}}</text>
+  </view>
+
+  <!-- 喜欢列表 -->
+  <view wx:else class="likes-list">
+    <view class="list-header">
+      <text class="list-title">{{language === 'zh' ? '我的喜欢' : 'My Likes'}}</text>
+      <text class="list-count">({{likesList.length}})</text>
+      <view class="clear-btn" bindtap="clearLikes">
+        {{language === 'zh' ? '清空' : 'Clear'}}
+      </view>
+    </view>
+
+    <view 
+      wx:for="{{likesList}}" 
+      wx:key="id" 
+      class="likes-item"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="item-content">
+        <view class="item-title">{{language === 'zh' ? item.title : item.titleEn}}</view>
+        <view class="item-source">{{item.sourceName}}</view>
+        <view class="item-time">{{item.publishTime}}</view>
+      </view>
+      <view class="item-actions">
+        <view class="remove-btn" bindtap="removeLike" data-id="{{item.id}}" catchtap="removeLike">
+          <text>{{language === 'zh' ? '移除' : 'Remove'}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

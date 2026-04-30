@@ -1,0 +1,69 @@
+<view class="profile-container">
+  <!-- 头部 -->
+  <view class="profile-header">
+    <view class="profile-avatar-wrapper" bindtap="login">
+      <image wx:if="{{isLoggedIn && userInfo}}" class="profile-avatar-img" src="{{userInfo.avatar || '/images/icon_avatar.png'}}" mode="aspectFill"></image>
+      <image wx:else class="profile-avatar-img" src="/images/icon_avatar.png" mode="aspectFill"></image>
+      <view wx:if="{{!isLoggedIn}}" class="profile-avatar-overlay">
+        <text class="overlay-text">{{language === 'zh' ? '点击登录' : 'Tap to login'}}</text>
+      </view>
+    </view>
+    <view class="profile-name" bindtap="login">
+      {{isLoggedIn ? (language === 'zh' ? userInfo.nickname : userInfo.nicknameEn) : (language === 'zh' ? '用户昵称' : 'User Nickname')}}
+    </view>
+    <view class="profile-desc" bindtap="login">
+      {{isLoggedIn ? (language === 'zh' ? '点击头像编辑资料' : 'Tap avatar to edit profile') : (language === 'zh' ? '点击登录，查看更多内容' : 'Tap to login for more content')}}
+    </view>
+    <view class="profile-stats">
+      <view class="profile-stat">
+        <view class="profile-stat-value">{{stats.follow}}</view>
+        <view class="profile-stat-label">{{language === 'zh' ? '关注' : 'Follow'}}</view>
+      </view>
+      <view class="profile-stat">
+        <view class="profile-stat-value">{{stats.fans}}</view>
+        <view class="profile-stat-label">{{language === 'zh' ? '粉丝' : 'Fans'}}</view>
+      </view>
+      <view class="profile-stat">
+        <view class="profile-stat-value">{{stats.collect}}</view>
+        <view class="profile-stat-label">{{language === 'zh' ? '收藏' : 'Collect'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜单 -->
+  <view class="profile-menu">
+    <view 
+      wx:for="{{menuItems}}" 
+      wx:key="id" 
+      class="profile-menu-item"
+      bindtap="onMenuItemTap"
+      data-id="{{item.id}}"
+    >
+      <image class="profile-menu-icon-img" src="{{item.icon}}" mode="aspectFit"></image>
+      <view class="profile-menu-text">{{language === 'zh' ? item.title : item.titleEn}}</view>
+      <view class="profile-menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 其他 -->
+  <view class="profile-menu" style="margin-top: 16rpx;">
+    <view 
+      wx:for="{{bottomItems}}" 
+      wx:key="id" 
+      class="profile-menu-item"
+      bindtap="onMenuItemTap"
+      data-id="{{item.id}}"
+    >
+      <image class="profile-menu-icon-img" src="{{item.icon}}" mode="aspectFit"></image>
+      <view class="profile-menu-text">{{language === 'zh' ? item.title : item.titleEn}}</view>
+      <view class="profile-menu-arrow">›</view>
+    </view>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view wx:if="{{isLoggedIn}}" class="logout-wrapper">
+    <view class="logout-btn" bindtap="logout">
+      {{language === 'zh' ? '退出登录' : 'Logout'}}
+    </view>
+  </view>
+</view>

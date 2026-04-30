@@ -1,0 +1,70 @@
+<view class="register-container">
+  <!-- 顶部标题 -->
+  <view class="register-header">
+    <image class="header-icon" src="/images/icon_avatar.png" mode="aspectFit"></image>
+    <view class="header-title">{{language === 'zh' ? (isLogin ? '账号登录' : '注册账号') : (isLogin ? 'Login' : 'Register')}}</view>
+    <view class="header-desc">{{language === 'zh' ? (isLogin ? '欢迎回来' : '创建新账号') : (isLogin ? 'Welcome back' : 'Create account')}}</view>
+  </view>
+
+  <!-- 表单区域 -->
+  <view class="register-form">
+    <!-- 错误提示 -->
+    <view wx:if="{{showError}}" class="error-message">
+      <text>{{error}}</text>
+    </view>
+
+    <!-- 账号输入 -->
+    <view class="form-item">
+      <view class="form-label">{{language === 'zh' ? '账号' : 'Account'}}</view>
+      <input 
+        class="form-input" 
+        type="text" 
+        placeholder="{{language === 'zh' ? '请输入账号（字母数字，5-20位）' : 'Account (letters & numbers, 5-20 chars)'"
+        value="{{account}}"
+        bindinput="onAccountInput"
+        maxlength="20"
+      ></input>
+    </view>
+
+    <!-- 密码输入 -->
+    <view class="form-item">
+      <view class="form-label">{{language === 'zh' ? '密码' : 'Password'}}</view>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="{{language === 'zh' ? '请输入密码（至少6位）' : 'Password (min 6 characters)'"
+        value="{{password}}"
+        bindinput="onPasswordInput"
+        password="true"
+      ></input>
+    </view>
+
+    <!-- 确认密码（仅注册时显示） -->
+    <view wx:if="{{!isLogin}}" class="form-item">
+      <view class="form-label">{{language === 'zh' ? '确认密码' : 'Confirm Password'}}</view>
+      <input 
+        class="form-input" 
+        type="password" 
+        placeholder="{{language === 'zh' ? '请再次输入密码' : 'Re-enter password'"
+        value="{{confirmPassword}}"
+        bindinput="onConfirmPasswordInput"
+        password="true"
+      ></input>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="submit-btn" bindtap="submit">
+      {{language === 'zh' ? (isLogin ? '登录' : '注册') : (isLogin ? 'Login' : 'Register')}}
+    </view>
+
+    <!-- 切换模式 -->
+    <view class="toggle-mode" bindtap="toggleMode">
+      <text>{{language === 'zh' ? (isLogin ? '没有账号？立即注册' : '已有账号？立即登录') : (isLogin ? 'No account? Register now' : 'Have account? Login now')}}</text>
+    </view>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="register-footer">
+    <text>{{language === 'zh' ? '注册即代表同意用户协议' : 'By registering, you agree to the terms'}}</text>
+  </view>
+</view>

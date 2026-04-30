@@ -1,0 +1,116 @@
+<view class="detail-container">
+  <!-- 语言切换按钮 -->
+  <view class="lang-bar">
+    <view class="lang-switch" bindtap="switchLanguage">
+      <text class="lang-text">{{language === 'zh' ? 'English' : '中文'}}</text>
+    </view>
+  </view>
+
+  <!-- 加载状态 -->
+  <view wx:if="{{loading}}" class="loading">
+    <text>{{language === 'zh' ? '加载中...' : 'Loading...'}}</text>
+  </view>
+
+  <!-- 新闻内容 -->
+  <view wx:if="{{!loading && news}}" class="news-detail">
+    <!-- 标题 -->
+    <view class="detail-title">
+      {{language === 'zh' ? news.title : news.titleEn}}
+    </view>
+
+    <!-- 元信息 -->
+    <view class="detail-meta">
+      <text class="detail-source">{{news.sourceName}}</text>
+      <text class="detail-author" wx:if="{{news.author}}">{{news.author}}</text>
+      <text class="detail-time">{{news.publishTime}}</text>
+    </view>
+
+    <!-- 图片轮播 -->
+    <view wx:if="{{news.images && news.images.length > 0}}" class="detail-images">
+      <swiper class="image-swiper" indicator-dots="true" autoplay="true" interval="3000">
+        <swiper-item wx:for="{{news.images}}" wx:key="index">
+          <image 
+            class="detail-image" 
+            src="{{item}}" 
+            mode="aspectFill"
+            bindtap="previewImage"
+            data-src="{{item}}"
+          ></image>
+        </swiper-item>
+      </swiper>
+    </view>
+
+    <!-- 内容 -->
+    <view class="detail-content">
+      <text class="content-text">
+        {{language === 'zh' ? news.content : news.contentEn}}
+      </text>
+    </view>
+
+    <!-- 标签 -->
+    <view wx:if="{{news.tags && news.tags.length > 0}}" class="detail-tags">
+      <text wx:for="{{news.tags}}" wx:key="index" class="tag-item">{{item}}</text>
+    </view>
+
+    <!-- 互动数据 -->
+    <view class="detail-stats">
+      <view class="stat-item" bindtap="increaseViews">
+        <text class="stat-icon">👁</text>
+        <text class="stat-value">{{news.views}}</text>
+      </view>
+      <view class="stat-item" bindtap="toggleLike">
+        <text class="stat-icon" style="color: {{news.isLiked ? '#ff4757' : '#666'}}">❤️</text>
+        <text class="stat-value">{{news.likes}}</text>
+      </view>
+      <view class="stat-item" bindtap="toggleFavorite">
+        <text class="stat-icon" style="color: {{news.isFavorited ? '#ff9800' : '#666'}}">⭐</text>
+        <text class="stat-value">{{news.favorites || 0}}</text>
+      </view>
+      <view class="stat-item" bindtap="openCommentModal">
+        <text class="stat-icon">💬</text>
+        <text class="stat-value">{{news.comments}}</text>
+      </view>
+    </view>
+
+    <!-- 评论模态框 -->
+    <view wx:if="{{showCommentModal}}" class="comment-modal">
+      <view class="comment-modal-content">
+        <view class="comment-modal-header">
+          <text class="comment-modal-title">{{language === 'zh' ? '评论' : 'Comments'}}</text>
+          <text class="comment-modal-close" bindtap="closeCommentModal">✕</text>
+        </view>
+        <view class="comment-input-area">
+          <input 
+            class="comment-input" 
+            placeholder="{{language === 'zh' ? '写下你的评论...' : 'Write your comment...'}}" 
+            value="{{commentText}}"
+            bindinput="onCommentInput"
+          />
+          <button class="comment-submit" bindtap="submitComment">{{language === 'zh' ? '发布' : 'Submit'}}</button>
+        </view>
+        <view class="comment-list">
+          <view wx:for="{{commentList}}" wx:key="index" class="comment-item">
+            <view class="comment-avatar">
+              <text class="avatar-text">{{item.author.charAt(0)}}</text>
+            </view>
+            <view class="comment-content">
+              <view class="comment-header">
+                <text class="comment-author">{{item.author}}</text>
+                <text class="comment-time">{{item.time}}</text>
+              </view>
+              <text class="comment-text">{{item.content}}</text>
+            </view>
+          </view>
+          <view wx:if="{{commentList.length === 0}}" class="no-comments">
+            <text>{{language === 'zh' ? '暂无评论，快来抢沙发吧！' : 'No comments yet, be the first!'}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 错误状态 -->
+  <view wx:if="{{!loading && !news}}" class="error-state">
+    <text>{{language === 'zh' ? '新闻加载失败' : 'Failed to load news'}}</text>
+  </view>
+</view>

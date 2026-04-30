@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- 顶部横向导航栏 -->
+  <view class="header-nav">
+    <view class="nav-left">
+      <text class="app-title">新闻</text>
+    </view>
+    <scroll-view class="nav-categories" scroll-x="true" show-scrollbar="false">
+      <view 
+        wx:for="{{categories}}" 
+        wx:key="id"
+        class="nav-item {{currentCategory === item.id ? 'active' : ''}}"
+        bindtap="switchCategory"
+        data-id="{{item.id}}"
+      >
+        {{language === 'zh' ? item.name : item.nameEn}}
+      </view>
+    </scroll-view>
+    <view class="nav-right">
+      <view class="lang-switch" bindtap="switchLanguage">
+        {{language === 'zh' ? 'EN' : '中文'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 新闻源筛选 -->
+  <view class="source-filter">
+    <scroll-view class="source-list" scroll-x="true" show-scrollbar="false">
+      <!-- 全部 -->
+      <view 
+        class="source-item {{currentSource === 'all' ? 'active' : ''}}"
+        bindtap="switchSource"
+        data-source="all"
+      >
+        {{language === 'zh' ? '全部' : 'All'}}
+      </view>
+      
+      <!-- 按地区分组展示新闻源 -->
+      <block wx:for="{{newsSourceGroups}}" wx:key="name">
+        <view class="source-group">
+          <text class="source-group-label">{{language === 'zh' ? item.name : item.nameEn}}</text>
+          <view 
+            wx:for="{{item.sources}}" 
+            wx:key="id"
+            wx:for-item="source"
+            class="source-item {{currentSource === source.id ? 'active' : ''}}"
+            bindtap="switchSource"
+            data-source="{{source.id}}"
+          >
+            {{language === 'zh' ? source.name : source.nameEn}}
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 新闻列表 -->
+  <scroll-view class="news-list" scroll-y="true" bindscrolltolower="loadMore">
+    <view 
+      wx:for="{{newsList}}" 
+      wx:key="id"
+      class="news-item"
+      bindtap="goToDetail"
+      data-id="{{item.id}}"
+    >
+      <view class="news-content">
+        <view class="news-title">{{language === 'zh' ? item.title : item.titleEn}}</view>
+        <view class="news-summary">{{language === 'zh' ? item.summary : item.summaryEn}}</view>
+        <view class="news-meta">
+          <text class="news-source">{{item.sourceName}}</text>
+          <text class="news-time">{{item.publishTime}}</text>
+          <text class="news-views">{{item.views}} {{language === 'zh' ? '阅读' : 'views'}}</text>
+        </view>
+      </view>
+      <image wx:if="{{item.images && item.images.length > 0}}" class="news-thumb" src="{{item.images[0]}}" mode="aspectFill"></image>
+    </view>
+
+    <!-- 加载更多 -->
+    <view wx:if="{{loading}}" class="loading">
+      <text>{{language === 'zh' ? '加载中...' : 'Loading...'}}</text>
+    </view>
+    
+    <!-- 没有更多 -->
+    <view wx:if="{{!loading && !hasMore}}" class="no-more">
+      <text>{{language === 'zh' ? '没有更多新闻了' : 'No more news'}}</text>
+    </view>
+  </scroll-view>
+</view>
