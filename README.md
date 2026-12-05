@@ -249,7 +249,7 @@ const config = {
 
 ## 联系方式
 
-- 项目链接：[https://github.com/your-username/news-miniprogram](https://github.com/your-username/news-miniprogram)
+- 项目链接：[https://github.com/bigtianyi/news-miniprogram](https://github.com/your-username/news-miniprogram)
 - 作者：opencode and 我
   
 
